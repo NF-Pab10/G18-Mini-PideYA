@@ -1,0 +1,16 @@
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\bin\Debug\net10.0\Datos.deps.json
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\bin\Debug\net10.0\Datos.dll
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\bin\Debug\net10.0\Datos.pdb
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\bin\Debug\net10.0\Dominio.dll
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\bin\Debug\net10.0\Dominio.pdb
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.csproj.AssemblyReference.cache
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.AssemblyInfoInputs.cache
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.AssemblyInfo.cs
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.csproj.CoreCompileInputs.cache
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.sourcelink.json
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.csproj.Up2Date
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.dll
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\refint\Datos.dll
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\Datos.pdb
+C:\Users\Pablo\Desktop\T5 DOMINGO\G18-Mini-PideYA\Datos\obj\Debug\net10.0\ref\Datos.dll

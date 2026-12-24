@@ -1,0 +1,20 @@
+@model IEnumerable<Dominio.Pedido>
+<h2>Mis pedidos</h2>
+@if (!Model.Any())
+{
+    <p>No hay pedidos.</p>
+}
+else
+{
+    <table>
+        <tr><th>Fecha</th><th>Estado</th><th>Total</th></tr>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Fecha</td>
+                <td>@p.Estado</td>
+                <td>@p.Total.ToString("C")</td>
+            </tr>
+        }
+    </table>
+}

@@ -1,0 +1,25 @@
+@startuml
+package "Dominio" {
+  [Producto]
+  [Pedido]
+  [LineaPedido]
+  [EstadoPedido]
+}
+package "Datos" {
+  [AppDbContext]
+}
+package "Negocio" {
+  [PedidoService]
+}
+package "Web" {
+  [PedidosController]
+  [Program]
+  [Views]
+}
+[PedidosController] --> [PedidoService]
+[PedidoService] --> [AppDbContext]
+[AppDbContext] --> [Producto]
+[AppDbContext] --> [Pedido]
+[AppDbContext] --> [LineaPedido]
+[PedidosController] --> [Views]
+@enduml

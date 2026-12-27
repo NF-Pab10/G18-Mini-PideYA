@@ -1,0 +1,16 @@
+@startuml
+node "Cliente (Navegador)" {
+  [HTML/CSS/JS]
+}
+node "Servidor Web (ASP.NET Core)" {
+  [Web (MVC)]
+  [Negocio]
+  [Datos]
+}
+database "SQLite (minipideya.db)" {
+}
+[HTML/CSS/JS] --> [Web (MVC)] : HTTP
+[Web (MVC)] --> [Negocio]
+[Negocio] --> [Datos]
+[Datos] --> [SQLite (minipideya.db)]
+@enduml

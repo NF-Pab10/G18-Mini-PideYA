@@ -1,0 +1,40 @@
+@startuml
+class Producto {
+  +int Id
+  +string Nombre
+  +decimal Precio
+}
+class Pedido {
+  +int Id
+  +DateTime Fecha
+  +EstadoPedido Estado
+  +decimal Total
+  +List<LineaPedido> Lineas
+}
+class LineaPedido {
+  +int Id
+  +int PedidoId
+  +int ProductoId
+  +int Cantidad
+  +decimal PrecioUnitario
+}
+enum EstadoPedido
+class AppDbContext
+class PedidoService {
+  +ListarAsync()
+  +CrearAsync(Pedido)
+}
+class PedidosController {
+  +Index()
+  +Crear()
+}
+class PedidoForm
+class IndexView
+class CrearView
+
+Pedido "1" *-- "*" LineaPedido
+LineaPedido "*" --> "1" Producto
+PedidoService --> AppDbContext
+PedidosController --> PedidoService
+PedidosController --> PedidoForm
+@enduml

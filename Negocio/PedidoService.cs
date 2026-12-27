@@ -16,4 +16,24 @@ public class PedidoService
             .OrderByDescending(p => p.Fecha)
             .ToListAsync();
     }
+
+    public async Task<Pedido> CrearAsync(Pedido pedido)
+    {
+        decimal total = 0;
+        foreach (var linea in pedido.Lineas)
+        {
+            var producto = await _context.Productos.FindAsync(linea.ProductoId);
+            if (producto != null)
+            {
+                linea.PrecioUnitario = producto.Precio;
+                total += linea.Cantidad * linea.PrecioUnitario;
+            }
+        }
+        pedido.Total = total;
+        pedido.Fecha = DateTime.Now;
+        pedido.Estado = EstadoPedido.Pendiente;
+        _context.Pedidos.Add(pedido);
+        await _context.SaveChangesAsync();
+        return pedido;
+    }
 }

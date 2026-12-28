@@ -1,40 +1,126 @@
 @startuml
-class Producto {
-  +int Id
-  +string Nombre
-  +decimal Precio
+'=====================================
+' DIAGRAMA DE CLASES - Mini PideYa
+' UML clasico: SOLO cajas de clase y
+' relaciones con cardinalidad (sin cajas contenedoras)
+' Generado a partir del codigo fuente
+'=====================================
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundcolor white
+skinparam defaultFontSize 12
+skinparam defaultFontColor black
+skinparam arrowColor black
+
+skinparam classFontStyle normal
+skinparam classFontColor black
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam classBorderThickness 1
+skinparam classAttributeIconSize 0
+
+hide circle
+hide empty members
+
+title Diagrama de Clases - Mini PideYa (G18)
+
+' ---------- Web (Web.csproj) ----------
+class PedidosController <<Web>> {
+  -PedidoService _service
+  +Index() : Task<IActionResult>
+  +Crear() : IActionResult
+  +Crear(PedidoForm) : Task<IActionResult>
 }
-class Pedido {
+
+class PedidoForm <<Web>> {
+  +List<LineaPedidoForm> Lineas
+}
+
+class LineaPedidoForm <<Web>> {
+  +int ProductoId
+  +int Cantidad
+}
+
+class "Index.cshtml" as IndexView <<Web>> {
+  +IEnumerable<Pedido> Model
+}
+
+class "Crear.cshtml" as CrearView <<Web>> {
+  +PedidoForm Model
+}
+
+' ---------- Negocio (Negocio.csproj) ----------
+class PedidoService <<Negocio>> {
+  -AppDbContext _context
+  +ListarAsync() : Task<List<Pedido>>
+  +CrearAsync(Pedido) : Task<Pedido>
+}
+
+' ---------- Datos (Datos.csproj) ----------
+class AppDbContext <<Datos>> {
+  +DbSet<Producto> Productos
+  +DbSet<Pedido> Pedidos
+  +DbSet<LineaPedido> LineasPedido
+  #OnModelCreating(ModelBuilder)
+}
+
+' ---------- Dominio (Dominio.csproj) ----------
+class Pedido <<Dominio>> {
   +int Id
   +DateTime Fecha
   +EstadoPedido Estado
   +decimal Total
   +List<LineaPedido> Lineas
 }
-class LineaPedido {
+
+class LineaPedido <<Dominio>> {
   +int Id
   +int PedidoId
   +int ProductoId
   +int Cantidad
   +decimal PrecioUnitario
 }
-enum EstadoPedido
-class AppDbContext
-class PedidoService {
-  +ListarAsync()
-  +CrearAsync(Pedido)
-}
-class PedidosController {
-  +Index()
-  +Crear()
-}
-class PedidoForm
-class IndexView
-class CrearView
 
-Pedido "1" *-- "*" LineaPedido
-LineaPedido "*" --> "1" Producto
-PedidoService --> AppDbContext
-PedidosController --> PedidoService
-PedidosController --> PedidoForm
+class Producto <<Dominio>> {
+  +int Id
+  +string Nombre
+  +decimal Precio
+}
+
+enum EstadoPedido <<enumeration>> {
+  Pendiente
+  EnPreparacion
+  Entregado
+}
+
+' ====================================
+' Relaciones con cardinalidad (UML)
+' ====================================
+
+' Un pedido tiene muchas lineas (FK PedidoId)
+Pedido "1" *-- "*" LineaPedido : Lineas
+
+' Cada linea pertenece a un producto (FK ProductoId)
+LineaPedido "*" --> "1" Producto : ProductoId
+
+' Muchos pedidos pueden tener el mismo estado
+Pedido "*" --> "1" EstadoPedido : Estado
+
+' El contexto expone un conjunto por entidad
+AppDbContext "1" o-- "*" Pedido : Pedidos
+AppDbContext "1" o-- "*" LineaPedido : LineasPedido
+AppDbContext "1" o-- "*" Producto : Productos
+
+' El servicio usa el contexto
+PedidoService "1" --> "1" AppDbContext : _context
+
+' El controlador usa el servicio
+PedidosController "1" --> "1" PedidoService : _service
+
+' El controlador arma el formulario y muestra las vistas
+PedidosController ..> PedidoForm : HU-01
+PedidoForm "1" *-- "*" LineaPedidoForm : Lineas
+PedidosController ..> IndexView : HU-05
+PedidosController ..> CrearView : HU-01
+
 @enduml

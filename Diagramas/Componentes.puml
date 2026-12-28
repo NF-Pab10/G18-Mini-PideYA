@@ -1,25 +1,49 @@
 @startuml
-package "Dominio" {
-  [Producto]
-  [Pedido]
-  [LineaPedido]
-  [EstadoPedido]
-}
-package "Datos" {
-  [AppDbContext]
-}
-package "Negocio" {
-  [PedidoService]
-}
-package "Web" {
-  [PedidosController]
-  [Program]
-  [Views]
-}
-[PedidosController] --> [PedidoService]
-[PedidoService] --> [AppDbContext]
-[AppDbContext] --> [Producto]
-[AppDbContext] --> [Pedido]
-[AppDbContext] --> [LineaPedido]
-[PedidosController] --> [Views]
+'=====================================
+' DIAGRAMA DE COMPONENTES - Mini PideYa
+' UML clasico: componentes (ensamblados) y
+' dependencias entre ellos (referencias .csproj)
+' Generado a partir del codigo fuente
+'=====================================
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundcolor white
+skinparam defaultFontSize 12
+skinparam defaultFontColor black
+skinparam arrowColor black
+
+skinparam componentBackgroundColor white
+skinparam componentBorderColor black
+skinparam componentFontColor black
+skinparam componentFontStyle normal
+
+left to right direction
+title Diagrama de Componentes - Mini PideYa (G18)
+
+component "Navegador del estudiante\n(HTML/CSS/JS)" as nav
+
+component "Web.dll\n(Web.csproj)\n\nProgram\nPedidosController\nPedidoForm\nIndex.cshtml\nCrear.cshtml" as web
+
+component "Negocio.dll\n(Negocio.csproj)\n\nPedidoService" as neg
+
+component "Datos.dll\n(Datos.csproj)\n\nAppDbContext" as dat
+
+component "Dominio.dll\n(Dominio.csproj)\n\nProducto\nPedido\nLineaPedido\nEstadoPedido" as dom
+
+component "SQLite\n(minipideya.db)" as db
+
+' --- El estudiante usa la aplicacion (HU-01 / HU-05) ---
+nav ..> web : HTTP/HTTPS
+
+' --- Referencias entre proyectos (.csproj) ---
+web ..> neg : referencia
+web ..> dat : referencia
+web ..> dom : referencia
+neg ..> dat : referencia
+neg ..> dom : referencia
+dat ..> dom : referencia
+
+' --- La capa de datos escribe en la base ---
+dat ..> db : Entity Framework Core
+
 @enduml

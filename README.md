@@ -9,7 +9,27 @@ cd Web
 dotnet run
 ```
 
-Abrir http://localhost:5000 (o el puerto indicado).
+Abrir la URL que muestra la consola (perfil `http`: http://localhost:5014).
+
+La base `minipideya.db` se crea sola en la primera ejecución (`EnsureCreated`).
+Los productos de ejemplo (Café y Sándwich) vienen sembrados desde `Datos/AppDbContext.cs`.
+
+## Diagramas
+
+Están en la carpeta `Diagramas/` (fuentes PlantUML `.puml` + `.png`):
+
+1. `ClasesMVC.png` – diagrama de clases (con cardinalidades, generado del código)
+2. `Componentes.png` – diagrama de componentes (4 proyectos + navegador + SQLite)
+3. `Despliegue.png` – diagrama de despliegue (navegador, Kestrel, ensamblados, base)
+
+Los tres juntos en un solo archivo: `Diagramas/Diagramas.pdf`.
+
+Para regenerarlos:
+
+```bash
+cd Diagramas
+java -jar ..\plantuml.jar -tpng *.puml
+```
 
 ## Trazabilidad de requisitos
 

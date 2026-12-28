@@ -1,16 +1,51 @@
 @startuml
-node "Cliente (Navegador)" {
-  [HTML/CSS/JS]
+'=====================================
+' DIAGRAMA DE DESPLIEGUE - Mini PideYa
+' UML clasico: nodos fisicos (dispositivos),
+' artefactos que corren en cada nodo y
+' caminos de comunicacion
+' Generado a partir del codigo fuente
+'=====================================
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam backgroundcolor white
+skinparam defaultFontSize 12
+skinparam defaultFontColor black
+skinparam arrowColor black
+
+skinparam nodeBackgroundColor white
+skinparam nodeBorderColor black
+skinparam nodeFontColor black
+skinparam nodeFontStyle normal
+
+skinparam artifactBackgroundColor white
+skinparam artifactBorderColor black
+skinparam artifactFontColor black
+
+left to right direction
+title Diagrama de Despliegue - Mini PideYa (G18)
+
+node "<<device>>\n:Cliente\n(PC del estudiante)" as cliente {
+  node "<<device>>\n:Navegador" as nav {
+    artifact "<<artifact>>\nHTML5\n(Index.cshtml,\nCrear.cshtml)" as html
+  }
 }
-node "Servidor Web (ASP.NET Core)" {
-  [Web (MVC)]
-  [Negocio]
-  [Datos]
+
+node "<<device>>\n:Servidor Web\n(Kestrel, ASP.NET Core,\n.NET 10, Windows)" as servidor {
+  artifact "<<artifact>>\nWeb.dll" as web
+  artifact "<<artifact>>\nNegocio.dll" as neg
+  artifact "<<artifact>>\nDatos.dll" as dat
+  artifact "<<artifact>>\nDominio.dll" as dom
 }
-database "SQLite (minipideya.db)" {
+
+node "<<device>>\n:Disco local" as disco {
+  artifact "<<artifact>>\nminipideya.db\n(SQLite)" as db
 }
-[HTML/CSS/JS] --> [Web (MVC)] : HTTP
-[Web (MVC)] --> [Negocio]
-[Negocio] --> [Datos]
-[Datos] --> [SQLite (minipideya.db)]
+
+' --- Camino de comunicacion del navegador al servidor ---
+html --> web : HTTP/HTTPS\nhttps://localhost:7253\n(HU-01, HU-05)
+
+' --- Camino de comunicacion de la app a la base ---
+dat --> db : Entity Framework Core\n(lectura y escritura)
+
 @enduml
